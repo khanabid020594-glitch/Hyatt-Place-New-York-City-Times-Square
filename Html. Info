@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Hotel | Booking & Stay</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#142b40;--gold:#b79a65;--light:#f5f4f0;--text:#263746}
+body{font-family:Arial,sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.top{background:#142b40;color:white;text-align:center;padding:9px;font-size:12px;letter-spacing:1px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0001}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;color:#142b40}
+nav{display:flex;gap:27px;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{height:570px;background:linear-gradient(#0003,#0007),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1800') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px}
+.hero h1{font:normal 55px Georgia,serif;margin-bottom:18px}
+.hero p{font-size:16px;letter-spacing:2px}
+.goldbtn{background:var(--gold);color:white;padding:15px 27px;border:0;letter-spacing:1px;display:inline-block;margin-top:25px}
+.booking{background:#fff;padding:24px;max-width:1050px;margin:-45px auto 60px;position:relative;box-shadow:0 5px 30px #0002;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px}
+.booking label{font-size:11px;display:block;color:#777;margin-bottom:8px;text-transform:uppercase}
+.booking input,.booking select{width:100%;padding:12px;border:1px solid #ddd;background:white}
+.booking button{background:var(--navy);color:white;border:0;padding:14px 22px}
+section{padding:65px 6%}
+.heading{text-align:center;margin-bottom:38px}
+.heading small{color:var(--gold);letter-spacing:3px;text-transform:uppercase}
+.heading h2{font:normal 37px Georgia,serif;color:var(--navy);margin:12px 0}
+.heading p{color:#777;line-height:1.7}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.intro img{width:100%;height:380px;object-fit:cover}
+.intro h2{font:normal 39px Georgia,serif;color:var(--navy);margin:15px 0}
+.intro p{line-height:1.9;color:#777}
+.rooms{background:var(--light)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:white;box-shadow:0 5px 20px #0001}
+.card img{width:100%;height:225px;object-fit:cover}
+.cardbody{padding:22px}
+.card h3{font:normal 24px Georgia,serif;color:var(--navy);margin-bottom:10px}
+.card p{font-size:14px;line-height:1.7;color:#777}
+.details{font-size:12px;color:var(--gold);margin:14px 0}
+.link{display:inline-block;border-bottom:1px solid var(--gold);padding-bottom:5px;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery img{width:100%;height:220px;object-fit:cover}
+.gallery img:first-child{grid-column:span 2;grid-row:span 2;height:452px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.feature{padding:28px 15px;border:1px solid #eee}
+.feature span{font-size:30px}
+.feature h3{font:normal 21px Georgia,serif;margin:15px 0;color:var(--navy)}
+.feature p{font-size:13px;color:#777;line-height:1.6}
+.dining{background:var(--light)}
+.dininggrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.dininggrid img{width:100%;height:300px;object-fit:cover}
+.dininggrid h3{font:normal 27px Georgia,serif;margin:17px 0;color:var(--navy)}
+.offer{background:linear-gradient(#142b40dd,#142b40dd),url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1400') center/cover;color:white;text-align:center}
+.offer h2{font:normal 42px Georgia,serif;margin:15px}
+.offer p{line-height:1.8}
+footer{background:#102638;color:white;padding:55px 6% 25px}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h3{font:normal 22px Georgia,serif;margin-bottom:18px}
+footer p,footer a{font-size:13px;color:#c5ced5;line-height:2}
+.copyright{text-align:center;border-top:1px solid #ffffff25;margin-top:35px;padding-top:20px;font-size:12px;color:#aab7c1}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:white;padding:30px;max-width:450px;width:100%;position:relative}
+.modalbox h2{font:normal 28px Georgia,serif;margin-bottom:15px}
+.modalbox input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd}
+.close{float:right;border:0;background:none;font-size:25px}
+@media(max-width:800px){
+header{padding:0 5%}
+nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:25px;flex-direction:column;gap:20px}
+nav.show{display:flex}
+.menu{display:block}
+.hero{height:450px}
+.hero h1{font-size:39px}
+.booking{margin:15px;grid-template-columns:1fr 1fr}
+.booking button{grid-column:span 2}
+.intro,.dininggrid{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr 1fr}
+.features{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img:first-child{grid-column:span 2;grid-row:auto;height:260px}
+.gallery img{height:180px}
+.footergrid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.hero h1{font-size:34px}.heading h2{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="top">AN INDEPENDENT HOTEL WEBSITE DESIGN DEMO</div>
+
+<header>
+<div class="logo">GRAND HOTEL</div>
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#rooms">Rooms</a>
+<a href="#dining">Dining</a>
+<a href="#gallery">Gallery</a>
+<a href="#amenities">Amenities</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
+</header>
+
+<div class="hero" id="home">
+<div>
+<p>WELCOME TO A WORLD OF COMFORT</p>
+<h1>Experience Exceptional Hospitality</h1>
+<p>DISCOVER COMFORT · STYLE · MEMORABLE MOMENTS</p>
+<a href="#rooms" class="goldbtn">EXPLORE OUR ROOMS</a>
+</div>
+</div>
+
+<div class="booking">
+<div><label>Check In</label><input type="date" id="checkin"></div>
+<div><label>Check Out</label><input type="date" id="checkout"></div>
+<div><label>Guests</label><select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option></select></div>
+<div><label>Rooms</label><select id="roomcount"><option>1 Room</option><option>2 Rooms</option><option>3 Rooms</option></select></div>
+<button onclick="book()">CHECK AVAILABILITY</button>
+</div>
+
+<section>
+<div class="intro">
+<img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1000" alt="Hotel exterior">
+<div>
+<small style="color:#b79a65;letter-spacing:3px">OUR HOTEL</small>
+<h2>A Stay Beyond Expectations</h2>
+<p>Discover a welcoming hotel experience where thoughtful details, comfortable rooms and attentive hospitality come together. Enjoy memorable moments, relaxing spaces and convenient facilities during your stay.</p>
+<a href="#amenities" class="goldbtn">DISCOVER MORE</a>
+</div>
+</div>
+</section>
+
+<section class="rooms" id="rooms">
+<div class="heading">
+<small>ACCOMMODATION</small>
+<h2>Rooms & Suites</h2>
+<p>Explore comfortable spaces designed for every kind of traveller.</p>
+</div>
+<div class="cards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900" alt="Standard king room">
+<div class="cardbody"><h3>Standard King Room</h3><p>Comfortable king bed, elegant interiors and essential modern amenities.</p><div class="details">28 m² · 2 Guests · King Bed</div><a class="link" href="#" onclick="roomInfo('Standard King Room');return false">VIEW ROOM</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900" alt="Deluxe room">
+<div class="cardbody"><h3>Deluxe Room</h3><p>Spacious accommodation with a refined atmosphere and relaxing seating.</p><div class="details">35 m² · 2 Guests · King Bed</div><a class="link" href="#" onclick="roomInfo('Deluxe Room');return false">VIEW ROOM</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900" alt="Luxury suite">
+<div class="cardbody"><h3>Luxury Suite</h3><p>Premium suite with a separate living area and elevated comfort.</p><div class="details">55 m² · 3 Guests · King Bed</div><a class="link" href="#" onclick="roomInfo('Luxury Suite');return false">VIEW ROOM</a></div>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="heading"><small>VISUAL JOURNEY</small><h2>Explore Our Gallery</h2><p>A glimpse of the spaces and experiences waiting for you.</p></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000" alt="Hotel">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700" alt="Room">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700" alt="Dining">
+<img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700" alt="Fitness">
+<img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=700" alt="Hotel surroundings">
+</div>
+</section>
+
+<section id="amenities">
+<div class="heading"><small>YOUR COMFORT</small><h2>Hotel Amenities</h2><p>Everything you need for a comfortable and enjoyable stay.</p></div>
+<div class="features">
+<div class="feature"><span>📶</span><h3>Free Wi-Fi</h3><p>Stay connected throughout your visit.</p></div>
+<div class="feature"><span>🏋️</span><h3>Fitness Center</h3><p>Maintain your routine during your stay.</p></div>
+<div class="feature"><span>🍳</span><h3>Breakfast</h3><p>Start your day with a delicious breakfast.</p></div>
+<div class="feature"><span>🛎️</span><h3>Guest Services</h3><p>Assistance for a smooth hotel experience.</p></div>
+</div>
+</section>
+
+<section class="dining" id="dining">
+<div class="heading"><small>FOOD & DRINK</small><h2>Dining Experiences</h2><p>Discover delicious food and welcoming dining spaces.</p></div>
+<div class="dininggrid">
+<div><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900" alt="Restaurant"><h3>Restaurant & Dining</h3><p>Enjoy a welcoming atmosphere and a memorable dining experience.</p></div>
+<div><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900" alt="Coffee"><h3>Coffee & Refreshments</h3><p>Relax with your favourite refreshments throughout the day.</p></div>
+</div>
+</section>
+
+<section class="offer">
+<small>EXCLUSIVE HOTEL EXPERIENCE</small>
+<h2>Make Your Stay Memorable</h2>
+<p>Explore our rooms and discover the right stay for your next journey.</p>
+<a href="#rooms" class="goldbtn">EXPLORE ROOMS</a>
+</section>
+
+<section id="contact">
+<div class="heading"><small>GET IN TOUCH</small><h2>We Look Forward to Welcoming You</h2><p>For enquiries and booking assistance, contact our hotel team.</p></div>
+<div style="text-align:center;line-height:2;color:#777">
+<p>Email: info@example.com</p>
+<p>Phone: +00 000 000 0000</p>
+<p>Address: Add your hotel address here</p>
+</div>
+</section>
+
+<footer>
+<div class="footergrid">
+<div><h3>GRAND HOTEL</h3><p>An independent hotel website design demo. Replace sample information, photos and contact details with your own verified hotel information.</p></div>
+<div><h3>Explore</h3><p><a href="#rooms">Rooms & Suites</a><br><a href="#dining">Dining</a><br><a href="#gallery">Gallery</a><br><a href="#amenities">Amenities</a></p></div>
+<div><h3>Information</h3><p><a href="#contact">Contact Us</a><br><a href="#home">Back to Top</a></p></div>
+</div>
+<div class="copyright">© 2026 Grand Hotel Demo · Independent design demonstration</div>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal()">×</button>
+<h2 id="modalTitle">Booking Request</h2>
+<p id="modalText" style="color:#777;line-height:1.7;margin-bottom:15px">This is a demonstration only. No real booking or payment is processed.</p>
+<input placeholder="Guest name">
+<input type="email" placeholder="Email address">
+<input type="tel" placeholder="Phone number">
+<button class="goldbtn" style="width:100%" onclick="alert('Demo only: no booking was submitted.');closeModal()">SUBMIT DEMO</button>
+</div>
+</div>
+
+<script>
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('checkin').min=today;
+document.getElementById('checkin').value=today;
+let tomorrow=new Date();
+tomorrow.setDate(tomorrow.getDate()+1);
+document.getElementById('checkout').min=tomorrow.toISOString().split('T')[0];
+document.getElementById('checkout').value=tomorrow.toISOString().split('T')[0];
+
+document.getElementById('checkin').addEventListener('change',function(){
+let d=new Date(this.value);
+d.setDate(d.getDate()+1);
+let next=d.toISOString().split('T')[0];
+let out=document.getElementById('checkout');
+out.min=next;
+if(out.value<=this.value)out.value=next;
+});
+
+function book(){
+let a=document.getElementById('checkin').value;
+let b=document.getElementById('checkout').value;
+if(!a||!b||b<=a){alert('Please select valid check-in and check-out dates.');return;}
+document.getElementById('modalTitle').innerText='Availability Request';
+document.getElementById('modalText').innerText='Selected: '+a+' to '+b+'. Guests: '+document.getElementById('guests').value+'. Rooms: '+document.getElementById('roomcount').value+'. This is a demo; live availability is not connected.';
+document.getElementById('modal').style.display='flex';
+}
+function roomInfo(name){
+document.getElementById('modalTitle').innerText=name;
+document.getElementById('modalText').innerText='You selected '+name+'. This is a sample room details and enquiry screen, not a live booking.';
+document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+</script>
+</body>
+</html>
